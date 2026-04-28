@@ -755,8 +755,14 @@
                 <i class="fas fa-check"></i>
             </div>
             <h3 class="text-2xl font-bold text-gray-800 mb-2">Pendaftaran Berhasil!</h3>
-            <p class="text-gray-600 mb-6 text-sm">Data Anda telah masuk ke sistem. Jendela WhatsApp akan terbuka untuk mengirimkan detail pendaftaran dan foto bukti pembayaran.</p>
-            <button onclick="closeSuccessModal()" class="w-full bg-green-500 text-white font-bold py-3 rounded-xl hover:bg-green-600 hover:shadow-lg transition-all">
+            <p class="text-gray-600 mb-6 text-sm">Data Anda telah masuk ke sistem. Jendela WhatsApp akan terbuka otomatis untuk konfirmasi pembayaran.</p>
+            
+            <!-- Tombol fallback manual ke WA -->
+            <a id="wa-fallback-link" href="#" target="_blank" class="block w-full bg-green-500 text-white font-bold py-3 rounded-xl hover:bg-green-600 hover:shadow-lg transition-all mb-3" onclick="closeSuccessModal()">
+                <i class="fab fa-whatsapp mr-1"></i> Buka WhatsApp Sekarang
+            </a>
+            
+            <button onclick="closeSuccessModal()" class="w-full bg-gray-100 text-gray-700 font-bold py-3 rounded-xl hover:bg-gray-200 transition-all">
                 Tutup
             </button>
         </div>
@@ -1076,12 +1082,16 @@
             const waUrl = `https://wa.me/6285141525668?text=${encodeURIComponent(waMessage)}`;
 
             /* Tampilkan sukses dan buka WA */
+            
+            /* Set link fallback di tombol modal sukses */
+            document.getElementById('wa-fallback-link').href = waUrl;
+
             setTimeout(() => {
                 document.getElementById('registration-modal').classList.add('hidden');
                 document.getElementById('success-modal').classList.remove('hidden');
                 
-                /* Buka WhatsApp di tab baru */
-                window.open(waUrl, '_blank');
+                /* Buka WhatsApp dengan location.href agar tidak diblokir browser */
+                window.location.href = waUrl;
                 
                 document.getElementById('reg-form').reset(); 
                 submitBtn.disabled = false; 
