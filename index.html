@@ -101,6 +101,11 @@
             animation: ring-shake 4s ease-in-out infinite;
             transform-origin: center;
         }
+        
+        /* Efek Glow Khusus untuk Tombol LMS/Gamepad */
+        .glow-gamepad {
+            filter: drop-shadow(0 0 8px rgba(216, 27, 96, 0.6));
+        }
     </style>
 </head>
 <body class="font-sans text-gray-800 antialiased bg-slate-50 relative">
@@ -172,6 +177,12 @@
                             Lihat Program
                         </a>
                     </div>
+                    <!-- DITAMBAHKAN: Tombol Coba Platform Belajar EXE tepat di bawahnya -->
+                    <div class="mt-4 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="https://exeeducentre.github.io/staging-platform/" target="_blank" class="bg-white text-brand-pink border-2 border-brand-pink px-8 py-3.5 rounded-full font-bold text-lg hover:bg-brand-pink hover:text-white transition-all text-center flex justify-center items-center gap-2 shadow-lg glow-gamepad">
+                            <i class="fas fa-gamepad text-xl"></i> Coba Platform Belajar EXE
+                        </a>
+                    </div>
                 </div>
                 <!-- Gambar Hero -->
                 <div class="relative">
@@ -205,7 +216,7 @@
     <!-- 2. KEUNGGULAN SECTION -->
     <section id="keunggulan" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- BANNER TRY OUT GRATIS (BARU) -->
+            <!-- BANNER TRY OUT GRATIS -->
             <div class="mb-20 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-3xl p-8 md:p-10 border border-blue-100 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm hover:shadow-md transition-shadow">
                 <div class="text-center md:text-left">
                     <div class="inline-block bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs font-bold mb-3 uppercase tracking-wider">
@@ -611,7 +622,7 @@
 
     <!-- FLOATING CTA BUTTONS -->
     <div class="fixed bottom-6 right-6 z-[90] flex flex-col gap-4">
-        <!-- Button 3: Daftar Program (Paling Atas) - Efek Melayang -->
+        <!-- Button 4: Daftar Program (Paling Atas) - Efek Melayang -->
         <div class="animate-float-btn">
             <a href="#program" class="relative flex items-center justify-center hover:scale-110 transition-transform focus:outline-none group">
                 <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Rocket.png" alt="Daftar Program" class="w-14 h-14 md:w-16 md:h-16 drop-shadow-lg">
@@ -620,7 +631,8 @@
                 </span>
             </a>
         </div>
-        <!-- Button 2: Try Out Gratis (Tengah) - Efek Goyang Kanan Kiri -->
+        
+        <!-- Button 3: Try Out Gratis -->
         <div class="animate-wiggle-btn">
             <a href="#" class="relative flex items-center justify-center hover:scale-110 transition-transform focus:outline-none group">
                 <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" alt="Try Out Gratis" class="w-14 h-14 md:w-16 md:h-16 drop-shadow-lg">
@@ -629,6 +641,17 @@
                 </span>
             </a>
         </div>
+
+        <!-- Button 2: DITAMBAHKAN - Coba Gratis Platform (Tengah) - Efek Melayang & Glow -->
+        <div class="animate-float-btn" style="animation-delay: 1s;">
+            <a href="https://exeeducentre.github.io/staging-platform/" target="_blank" class="relative flex items-center justify-center hover:scale-110 transition-transform focus:outline-none group">
+                <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Video%20Game.png" alt="Coba LMS Gratis" class="w-14 h-14 md:w-16 md:h-16 glow-gamepad">
+                <span class="absolute right-16 bg-white text-gray-800 text-xs font-bold px-3 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-pink-100">
+                    Coba Gratis Platform Kami ✨
+                </span>
+            </a>
+        </div>
+
         <!-- Button 1: WhatsApp (Paling Bawah) - Efek Getar/Dering -->
         <div class="animate-ring-btn">
             <a href="https://wa.me/6285141525668" target="_blank" class="relative flex items-center justify-center hover:scale-110 transition-transform focus:outline-none group">
